@@ -6,6 +6,7 @@ import CgfrModalCookies from './components/CgfrModalCookies.vue';
 import CgfrSqlEditor from './components/CgfrSqlEditor.vue';
 import CgfrFollow from './components/CgfrFollow.vue';
 import CgfrSelectList from './components/CgfrSelectList.vue';
+import CgfrNotFound from './components/CgfrNotFound.vue';
 
 export {
   CgfrHeader,
@@ -16,6 +17,7 @@ export {
   CgfrSqlEditor,
   CgfrFollow,
   CgfrSelectList,
+  CgfrNotFound,
 };
 
 export default {
@@ -28,5 +30,6 @@ export default {
     app.component('CgfrSqlEditor', CgfrSqlEditor);
     app.component('CgfrFollow', CgfrFollow);
     app.component('CgfrSelectList', CgfrSelectList);
+    app.component('CgfrNotFound', CgfrNotFound);
   },
 };

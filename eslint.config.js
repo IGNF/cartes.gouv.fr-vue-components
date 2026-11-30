@@ -3,6 +3,7 @@ import globals from 'globals';
 import pluginVue from 'eslint-plugin-vue';
 import pluginPrettier from 'eslint-plugin-prettier';
 import eslintConfigPrettier from 'eslint-config-prettier';
+import tsParser from '@typescript-eslint/parser';
 
 export default [
   {
@@ -33,6 +34,9 @@ export default [
   },
   {
     files: ['**/*.vue'],
+    languageOptions: {
+      parserOptions: { parser: tsParser },
+    },
     rules: {
       'no-irregular-whitespace': 'off',
       'vue/no-irregular-whitespace': 'off',
