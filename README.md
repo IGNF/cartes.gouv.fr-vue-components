@@ -23,7 +23,7 @@ npm run build
 - `npm run test-storybook` exécute les tests d’interaction dans Chromium, sans démarrer Storybook. Le menu d’une story permet de la tester seule ; en CLI, `npm run test-storybook -- CgfrSelectList` teste toutes les variantes de ce composant.
 - `npm run build-storybook` génère un site statique dans `storybook-static/`.
 
-Les dix composants (y compris les deux composants internes de navigation) sont testés depuis leurs sources. Storybook et ses tests ne sont ni exécutés par `npm run build` ni inclus dans le paquet npm publié.
+Les composants (y compris les deux composants internes de navigation) sont testés depuis leurs sources. Storybook et ses tests ne sont ni exécutés par `npm run build` ni inclus dans le paquet npm publié.
 
 ---
 
@@ -95,5 +95,23 @@ import { CgfrHeader, CgfrFooter } from '@ignf/cartes.gouv.fr-vue-components';
   <CgfrHeader badge-text="Explorer" compact />
   <main>...</main>
   <CgfrFooter :base-url="baseUrlExternal" />
+</template>
+```
+
+### Page 404
+
+`CgfrNotFound` affiche une page 404 dans un élément `<main>`. Elle ne comprend ni l’en-tête ni le pied de page, à ajouter dans la mise en page de l’application. Elle s’appuie sur `DsfrErrorPage` et ne configure ni la route, ni le code HTTP, ni les métadonnées de référencement : ces responsabilités restent à la charge de l’application.
+
+Les liens pointent par défaut vers l’accueil de cartes.gouv.fr et sa page « Nous écrire ». La prop `baseUrl` change leur origine ; `homeUrl` et `contactUrl` permettent de les remplacer individuellement. Les textes sont personnalisables avec `title`, `subtitle`, `description` et `help`. Le slot `actions` remplace les deux liens si nécessaire.
+
+```vue
+<script setup>
+import { CgfrHeader, CgfrNotFound, CgfrFooter } from '@ignf/cartes.gouv.fr-vue-components';
+</script>
+
+<template>
+  <CgfrHeader />
+  <CgfrNotFound base-url="https://cartes.gouv.fr" home-url="/" />
+  <CgfrFooter />
 </template>
 ```
