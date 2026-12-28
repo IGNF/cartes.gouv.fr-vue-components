@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, useAttrs } from 'vue';
+import { computed, ref, useAttrs, useId } from 'vue';
 import { DsfrButton, DsfrFooter } from '@gouvminint/vue-dsfr';
 import { getFooterDefaults } from './CgfrFooter.defaults.js';
 import CgfrFollow from './CgfrFollow.vue';
@@ -45,6 +45,7 @@ const toggleFooter = () => {
 };
 
 const attrs = useAttrs();
+const footerId = useId();
 
 const footerProps = computed(() => {
   const defaults = getFooterDefaults({
@@ -60,7 +61,7 @@ const footerProps = computed(() => {
 
 <template>
   <CgfrFollow :open="open" :newsletter-url="footerProps.newsletterUrl" />
-  <div class="cgfr-footer">
+  <div :id="footerId" class="cgfr-footer">
     <DsfrButton
       v-if="compact"
       class="btn-toggle"
@@ -82,6 +83,28 @@ const footerProps = computed(() => {
         'fr-footer--compacted': compact && !open,
       }"
     />
+    <!--
+      DsfrFooter n’a pas de slot à cet endroit : Teleport ajoute le logo à la fin de son .fr-footer__body.
+      - to : sélecteur CSS de la cible, limité à ce footer par son id (ex. « #v-0 .fr-footer__body »)
+      - defer : cherche la cible une fois le footer inséré dans la page, sinon elle est introuvable (Vue 3.5+)
+    -->
+    <Teleport defer :to="`#${footerId} .fr-footer__body`">
+      <div class="fr-footer__brand fr-enlarge-link fr-raw-link">
+        <a
+          href="https://www.numerique.gouv.fr/"
+          target="_blank"
+          rel="noopener external"
+          title="numerique.gouv.fr - ouvre une nouvelle fenêtre"
+        >
+          <img
+            class="fr-footer__logo"
+            src="https://cartes.gouv.fr/img/footer/numerique-gouv-logo.png"
+            alt="numerique.gouv.fr"
+            style="height: 5.625rem"
+          />
+        </a>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -90,6 +113,17 @@ const footerProps = computed(() => {
 
 .cgfr-footer {
   position: relative;
+
+  .fr-footer__body {
+    column-gap: 1rem;
+  }
+  .fr-footer__brand {
+    align-self: center;
+  }
+  // le logo numerique.gouv, inséré en dernier, s’affiche avant le contenu
+  .fr-footer__content {
+    order: 1;
+  }
 }
 .fr-footer__logo {
   max-height: 5.625rem;

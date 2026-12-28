@@ -10,6 +10,11 @@ export default {
 export const Standard = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('contentinfo')).toBeVisible();
+    await expect(canvas.getByRole('link', { name: /République/ })).toBeVisible();
+    await expect(await canvas.findByRole('link', { name: 'numerique.gouv.fr' })).toHaveAttribute(
+      'href',
+      'https://www.numerique.gouv.fr/'
+    );
   },
 };
 
