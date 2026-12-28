@@ -111,6 +111,13 @@ onMounted(() => {
 <style lang="scss">
 @use '../assets/mq' as *;
 
+// icône absente du DSFR : le préfixe "fr-icon-" lui applique les styles DSFR (taille, couleur)
+.fr-icon-extraction-line::before,
+.fr-icon-extraction-line::after {
+  -webkit-mask-image: url('../assets/extraction-line.svg');
+  mask-image: url('../assets/extraction-line.svg');
+}
+
 // fixe taille du logo
 .fr-header__operator img {
   min-width: 0;

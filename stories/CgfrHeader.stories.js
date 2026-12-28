@@ -17,6 +17,20 @@ export const Visiteur = {
   },
 };
 
+export const MenuServices = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Services' }));
+    const extraction = await canvas.findByRole('link', { name: /Extraire une donnée/ });
+    await expect(extraction).toBeVisible();
+
+    // une classe d'icône inconnue du DSFR n'a pas de mask-image : l'icône est alors un carré plein
+    const links = extraction.closest('ul').querySelectorAll('.fr-nav__link');
+    for (const link of links) {
+      await expect(getComputedStyle(link, '::before').maskImage).toMatch(/^url\(/);
+    }
+  },
+};
+
 export const Compact = { args: { compact: true, badgeText: 'Explorer', iamDisable: true } };
 
 export const Connecte = { args: { authenticated: true, user: sampleUser } };
