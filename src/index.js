@@ -21,6 +21,7 @@ export {
 };
 
 export default {
+  /** @param {import('vue').App} app */
   install(app) {
     app.component('CgfrHeader', CgfrHeader);
     app.component('CgfrFooter', CgfrFooter);
