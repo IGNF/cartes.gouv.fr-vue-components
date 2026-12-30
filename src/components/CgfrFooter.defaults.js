@@ -21,7 +21,7 @@ export function getFooterDefaults(options = {}) {
     ],
     mandatoryLinks: [
       {
-        label: 'Accessibilité : non conforme',
+        label: 'Accessibilité : partiellement conforme',
         href: buildBaseUrl(baseUrl, '/accessibilite'),
       },
       {
