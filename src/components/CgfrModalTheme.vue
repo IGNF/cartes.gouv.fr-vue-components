@@ -39,7 +39,7 @@ const themeOptions = [
     id: 'fr-radios-theme-system',
     value: 'system',
     name: 'fr-radios-theme',
-    hint: 'Utilise les paramètres sytème.',
+    hint: 'Utilise les paramètres système.',
     img: LogoSystem,
   },
 ];
